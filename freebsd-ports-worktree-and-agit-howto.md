@@ -40,7 +40,9 @@ cd ~/FreeBSD_repo/ports
 
 # Official FreeBSD repository.
 git remote add freebsd https://git.FreeBSD.org/ports.git
-git remote set-url --push freebsd git@gitrepo.freebsd.org:ports.git
+
+# Please do not set official FreeBSD repository push URL yet
+##git remote set-url --push freebsd git@gitrepo.freebsd.org:ports.git
 
 # Forgejo test instance used for AGit pull requests.
 git remote add review git@ron-dev.freebsd.org:FreeBSD/ports.git
