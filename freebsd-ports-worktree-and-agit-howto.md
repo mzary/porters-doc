@@ -177,8 +177,11 @@ git config --worktree remote.review.pushurl \
 git config --worktree remote.freebsd.pushurl \
     disabled://official-freebsd-push-disabled
 
-# Remove original push URL, if was already set.
-git config --worktree --unset-all remote.freebsd.pushurl
+# Protect against accidentally running git push without explicitly specifying a destination.
+# It does not prevent `git push freebsd main`.
+git config --worktree push.default nothing
+
+
 ```
 
 The `disabled://` URL is intended to make an accidental push through
