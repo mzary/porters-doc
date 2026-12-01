@@ -176,6 +176,9 @@ git config --worktree remote.review.pushurl \
 # Use an unsupported transport scheme as a guard against accidental pushes.
 git config --worktree remote.freebsd.pushurl \
     disabled://official-freebsd-push-disabled
+
+# Remove original push URL, if was already set.
+git config --worktree --unset-all remote.freebsd.pushurl
 ```
 
 The `disabled://` URL is intended to make an accidental push through
