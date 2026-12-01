@@ -269,6 +269,43 @@ When finished with the topic branch, return to the review base branch:
 git switch review-work
 ```
 
+### Update an existing AGit pull request after review feedback
+
+Keep the topic branch used to create the pull request. To address review
+comments, switch back to that same branch in `ports-review`, make the
+requested changes, commit them, and push to the same AGit topic:
+
+``` sh
+cd ~/FreeBSD_repo/ports-review
+
+# Switch to the branch that was used to create the existing pull request.
+git switch my-review-topic
+
+# Make the requested changes.
+git add <path>
+git commit
+
+# Push the new commit(s) to the existing pull request.
+git pr main
+```
+
+Use the same topic branch name each time. `git pr main` then updates the
+existing pull request instead of creating a new one.
+
+If you have rewritten the pull-request commits with rebase, amend or
+squash, update the existing pull request with:
+
+``` sh
+git pr main -f
+```
+
+Use `-f` only when the commit history has been rewritten. A normal
+additional commit does not require it.
+
+Pushing updates the commits in the pull request; it does not update the
+pull request title or description. Edit those in the Forgejo web
+interface if needed.
+
 To refresh that base branch later:
 
 ``` sh
